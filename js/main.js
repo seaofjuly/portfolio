@@ -227,7 +227,7 @@ renderForm();
 // Projects: GitHub API 연동 (로딩 / 성공 / 에러 / 빈 상태 + 언어 필터)
 // =========================================================
 const GITHUB_USERNAME = 'seaofjuly';    // 본인 GitHub 사용자명 (여기만 바꾸면 된다)
-const HIDDEN_REPOS = ['-'];             // Projects 카드에서 숨길 저장소 이름 (저장소는 그대로 공개)
+const HIDDEN_REPOS = ['-', 'python_exemple'];   // Projects 카드에서 숨길 저장소 이름 (저장소는 그대로 공개)
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 
 const projectsLoading = document.querySelector('#projects-loading');
