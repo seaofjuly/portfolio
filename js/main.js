@@ -228,6 +228,15 @@ renderForm();
 // =========================================================
 const GITHUB_USERNAME = 'seaofjuly';    // 본인 GitHub 사용자명 (여기만 바꾸면 된다)
 const HIDDEN_REPOS = ['-', 'python_exemple'];   // Projects 카드에서 숨길 저장소 이름 (저장소는 그대로 공개)
+
+// GitHub 저장소에 설명이 없을 때 대신 보여줄 설명 (각 저장소 README 내용 기준)
+// GitHub에 설명을 적으면 그쪽이 우선한다
+const FALLBACK_DESCRIPTIONS = {
+  'mini-npu-simulator': 'MAC 연산으로 십자가와 X 패턴을 판정하는 Python 프로그램',
+  'python-study': '클래스와 JSON 저장을 활용한 Python 터미널 퀴즈 게임',
+  'my-mission': 'Docker와 Nginx로 웹 페이지를 띄운 개발 환경 구축 프로젝트',
+  'docker-practice': 'Docker 컨테이너 실행과 관리, Git/GitHub 버전 관리 실습 기록',
+};
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 
 const projectsLoading = document.querySelector('#projects-loading');
@@ -314,8 +323,10 @@ const loadProjects = async () => {
     const repos = await response.json();
     setProjectsState({
       status: 'success',
-      // 포크한 저장소와 숨기기로 한 저장소는 제외
-      repos: repos.filter(({ fork, name }) => !fork && !HIDDEN_REPOS.includes(name)),
+      // 포크한 저장소와 숨기기로 한 저장소는 제외하고, 설명이 비어 있으면 대체 설명을 채운다
+      repos: repos
+        .filter(({ fork, name }) => !fork && !HIDDEN_REPOS.includes(name))
+        .map((repo) => ({ ...repo, description: repo.description || FALLBACK_DESCRIPTIONS[repo.name] || '' })),
       filter: 'all',
     });
   } catch (error) {
