@@ -48,6 +48,16 @@
           <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
           <a href="#contact" class="btn btn--outline">연락하기</a>
         </div>
+        <ul class="hero__social" aria-label="소셜 링크">
+          <li>
+            <a href="https://github.com/seaofjuly" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 (새 탭에서 열림)">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -74,23 +84,67 @@
         <div class="skills__grid">
           <article class="skill-card">
             <h3>Frontend</h3>
-            <ul class="skill-card__list">
+            <ul class="skill-card__tags" aria-label="사용 기술">
               <li>HTML</li>
               <li>CSS</li>
               <li>JavaScript</li>
             </ul>
-          </article>
-          <article class="skill-card">
-            <h3>Tools</h3>
-            <ul class="skill-card__list">
-              <li>Git / GitHub</li>
-              <li>VS Code</li>
+            <ul class="skill-card__projects">
+              <li>
+                <a href="https://github.com/seaofjuly/portfolio" target="_blank" rel="noopener noreferrer">포트폴리오 웹사이트</a>
+                <p>외부 라이브러리 없이 반응형 레이아웃, 다크 모드, GitHub API 연동을 직접 구현했습니다.</p>
+              </li>
+              <li>
+                <a href="https://github.com/seaofjuly/my-mission" target="_blank" rel="noopener noreferrer">Nginx 웹 페이지</a>
+                <p>HTML 페이지를 Docker 컨테이너의 Nginx 서버로 띄웠습니다.</p>
+              </li>
             </ul>
           </article>
           <article class="skill-card">
-            <h3>Others</h3>
-            <ul class="skill-card__list">
+            <h3>Python</h3>
+            <ul class="skill-card__tags" aria-label="사용 기술">
               <li>Python</li>
+              <li>JSON</li>
+            </ul>
+            <ul class="skill-card__projects">
+              <li>
+                <a href="https://github.com/seaofjuly/python-study" target="_blank" rel="noopener noreferrer">파이썬 퀴즈 게임</a>
+                <p>터미널에서 퀴즈를 풀고, 문제를 추가하고, 최고 점수를 확인하는 프로그램입니다.</p>
+              </li>
+              <li>
+                <a href="https://github.com/seaofjuly/mini-npu-simulator" target="_blank" rel="noopener noreferrer">Mini NPU 시뮬레이터</a>
+                <p>MAC 연산으로 십자가와 X 패턴을 판정하고, 패턴 크기에 따른 연산 시간을 측정했습니다.</p>
+              </li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Docker &amp; Git</h3>
+            <ul class="skill-card__tags" aria-label="사용 기술">
+              <li>Docker</li>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Terminal</li>
+            </ul>
+            <ul class="skill-card__projects">
+              <li>
+                <a href="https://github.com/seaofjuly/docker-practice" target="_blank" rel="noopener noreferrer">개발 워크스테이션 구축</a>
+                <p>터미널 설정, Docker 컨테이너 실행과 관리, Git/GitHub 버전 관리를 실습하고 문서화했습니다.</p>
+              </li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <ul class="skill-card__tags" aria-label="사용 도구">
+              <li>VS Code</li>
+              <li>PowerShell</li>
+              <li>Git Bash</li>
+              <li>GitHub Pages</li>
+            </ul>
+            <ul class="skill-card__projects">
+              <li>
+                <a href="https://seaofjuly.github.io/portfolio/" target="_blank" rel="noopener noreferrer">GitHub Pages 배포</a>
+                <p>이 사이트를 GitHub Pages로 직접 배포해 누구나 접속할 수 있게 했습니다.</p>
+              </li>
             </ul>
           </article>
         </div>
@@ -163,7 +217,6 @@
       <p>&copy; 2026 Jin Hyunjung. All rights reserved.</p>
       <ul class="footer__links">
         <li><a href="https://github.com/seaofjuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </div>
   </footer>

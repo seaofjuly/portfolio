@@ -213,6 +213,17 @@ h1, h2, h3, .nav__logo { font-family: var(--font-serif); font-weight: 500; }
 .hero__desc { color: var(--color-text-muted); margin-bottom: var(--space-md); }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
 
+/* 소셜 링크 (아이콘 + 글자) */
+.hero__social { display: flex; justify-content: center; gap: var(--space-md); margin-top: var(--space-md); }
+.hero__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition), transform var(--transition);
+}
+.hero__social a:hover { color: var(--color-text); transform: translateY(-2px); }
+
 /* =========================================================
    6. About
    ========================================================= */
@@ -252,7 +263,23 @@ h1, h2, h3, .nav__logo { font-family: var(--font-serif); font-weight: 500; }
 
 .skills__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
 .skill-card h3 { margin-bottom: var(--space-xs); color: var(--color-primary); }
-.skill-card__list li { padding: 0.15rem 0; color: var(--color-text-muted); }
+/* 기술 태그 (칩) */
+.skill-card__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--space-sm); }
+.skill-card__tags li {
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-alt);
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+/* "이 기술로 무엇을 만들었나" 목록 */
+.skill-card__projects li { padding: 0.6rem 0; border-top: 1px solid var(--color-border); }
+.skill-card__projects li:first-child { border-top: none; padding-top: 0; }
+.skill-card__projects a { font-weight: 600; transition: color var(--transition); }
+.skill-card__projects a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+.skill-card__projects p { margin: 0.15rem 0 0; font-size: 0.9rem; color: var(--color-text-muted); }
 
 /* =========================================================
    8. Projects (Grid: auto-fit + minmax)
@@ -393,7 +420,7 @@ h1, h2, h3, .nav__logo { font-family: var(--font-serif); font-weight: 500; }
 /* 태블릿 768px~ */
 @media (min-width: 768px) {
   .hero__title { font-size: 3rem; }
-  .skills__grid { grid-template-columns: repeat(3, 1fr); }
+  .skills__grid { grid-template-columns: repeat(2, 1fr); }
 
   /* 메뉴가 가로로 펼쳐지고 햄버거는 사라진다 */
   .hamburger { display: none; }

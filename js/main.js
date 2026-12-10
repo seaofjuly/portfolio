@@ -90,7 +90,7 @@ navLinks.forEach((link) => {
 // 로고(#hero)와 Hero의 버튼들도 같은 방식으로 처리
 document.querySelectorAll('a[href^="#"]:not(.nav__link)').forEach((link) => {
   const hash = link.getAttribute('href');
-  if (hash === '#') return;                                  // LinkedIn 같은 빈 링크는 제외
+  if (hash === '#') return;                                  // 주소가 없는 빈 링크(#)는 제외
   link.addEventListener('click', (event) => {
     event.preventDefault();
     document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
@@ -227,6 +227,7 @@ renderForm();
 // Projects: GitHub API 연동 (로딩 / 성공 / 에러 / 빈 상태 + 언어 필터)
 // =========================================================
 const GITHUB_USERNAME = 'seaofjuly';    // 본인 GitHub 사용자명 (여기만 바꾸면 된다)
+const HIDDEN_REPOS = ['-'];             // Projects 카드에서 숨길 저장소 이름 (저장소는 그대로 공개)
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 
 const projectsLoading = document.querySelector('#projects-loading');
@@ -313,7 +314,8 @@ const loadProjects = async () => {
     const repos = await response.json();
     setProjectsState({
       status: 'success',
-      repos: repos.filter((repo) => !repo.fork),   // 포크한 저장소는 제외
+      // 포크한 저장소와 숨기기로 한 저장소는 제외
+      repos: repos.filter(({ fork, name }) => !fork && !HIDDEN_REPOS.includes(name)),
       filter: 'all',
     });
   } catch (error) {
