@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jin Hyunjung | Portfolio</title>
+  <meta name="description" content="Jin Hyunjung의 포트폴리오 웹사이트" />
+  <!-- Google Fonts (과제에서 허용): 제목용 명조체 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- defer: HTML을 다 읽은 뒤 실행되므로 DOM 요소를 안전하게 선택할 수 있다 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ===== Header / Nav ===== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a href="#hero" class="nav__logo">Jin Hyunjung</a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">안녕하세요 👋</p>
+        <h1 class="hero__title">저는 <span class="hero__name">Jin Hyunjung</span>입니다.</h1>
+        <p class="hero__desc">배우고. 도전하고. 포기하지 않는 삶.</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn--outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <img class="about__photo" src="images/profile.jpg" alt="Jin Hyunjung의 프로필 사진" width="240" height="240" />
+        <div class="about__text">
+          <h2 class="section__title">About Me</h2>
+          <p>배움에는 멈춤이 없고, 도전에는 망설임이 없으며, 포기라는 선택지는 없습니다. 생각은 실행으로 완성된다고 믿어요.</p>
+          <p>이 사이트도 그렇게 시작됐습니다. 빈 화면에서, HTML과 CSS와 JavaScript로, 한 줄씩. 다음 도전은 이미 진행 중입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <h2 class="section__title">Skills</h2>
+        <div class="skills__grid">
+          <article class="skill-card">
+            <h3>Frontend</h3>
+            <ul class="skill-card__list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <ul class="skill-card__list">
+              <li>Git / GitHub</li>
+              <li>VS Code</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Others</h3>
+            <ul class="skill-card__list">
+              <li>Python</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects (GitHub API) ===== -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <h2 class="section__title">Projects</h2>
+
+        <!-- 필터 버튼은 6단계(보너스)에서 JS로 채운다 -->
+        <div class="projects__filters" id="project-filters"></div>
+
+        <!-- 로딩/에러/빈 상태/목록 중 "하나만" 보이도록 JS가 제어한다 -->
+        <div class="status status--loading" id="projects-loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>로딩 중...</p>
+        </div>
+
+        <div class="status status--error" id="projects-error" hidden>
+          <p>프로젝트를 불러올 수 없습니다.</p>
+          <button type="button" class="btn btn--primary" id="retry-btn">다시 시도</button>
+        </div>
+
+        <div class="status status--empty" id="projects-empty" hidden>
+          <p>표시할 프로젝트가 없습니다.</p>
+        </div>
+
+        <!-- 카드(article)는 JS가 map()으로 만들어 여기에 넣는다 -->
+        <div class="projects__grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section__title">Contact</h2>
+
+        <!-- novalidate: 브라우저 기본 검증 대신 우리가 만든 검증을 사용 -->
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" autocomplete="name" />
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="email" />
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary">보내기</button>
+          <p class="form__success" id="form-success" role="status" hidden>메시지가 전송되었습니다. 감사합니다!</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Jin Hyunjung. All rights reserved.</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/seaofjuly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동" hidden>↑</button>
+</body>
+</html>
