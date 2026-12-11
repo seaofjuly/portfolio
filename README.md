@@ -33,6 +33,7 @@ React, jQuery, Bootstrap 등 외부 라이브러리는 사용하지 않았습니
 | 네비게이션 스타일 변경 | 스크롤 **60px** 이상에서 배경색 변경 |
 | 다크 모드 | 토글 버튼, `localStorage`에 저장해 새로고침 후에도 유지, 저장값이 없으면 시스템 설정(`prefers-color-scheme`) 따름 |
 | 스크롤 애니메이션 | Intersection Observer, threshold **0.2** |
+| 타이핑 효과 (보너스) | Hero 문구가 한 글자씩 나타남. 움직임 줄이기 설정이면 건너뜀 |
 | 폼 유효성 검사 | 필수값, 이메일 형식, 메시지 길이 검증 / 입력칸 아래에 에러 메시지 표시 / 제출 시 성공 메시지 |
 | GitHub API 연동 | 저장소 목록을 카드로 렌더링, 로딩/성공/에러/빈 상태 UI, 언어별 필터 |
 
@@ -43,6 +44,7 @@ React, jQuery, Bootstrap 등 외부 라이브러리는 사용하지 않았습니
 | `NAV_SCROLL_THRESHOLD` | 60px | 이 값 이상 스크롤하면 네비게이션 배경 변경 |
 | `SCROLL_TOP_THRESHOLD` | 300px | 이 값 이상 스크롤하면 스크롤 탑 버튼 표시 |
 | `REVEAL_THRESHOLD` | 0.2 | 요소가 20% 보이면 나타나는 애니메이션 시작 |
+| `TYPING_SPEED_MS` | 90 | Hero 문구가 한 글자씩 나타나는 간격 (ms) |
 
 ## 설계: 이벤트 → 상태 → 렌더링
 

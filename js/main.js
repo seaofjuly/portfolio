@@ -5,6 +5,7 @@ const NAV_SCROLL_THRESHOLD = 60;        // 이 값 이상 스크롤하면 네비
 const SCROLL_TOP_THRESHOLD = 300;       // 이 값 이상 스크롤하면 스크롤 탑 버튼이 나타난다 (px)
 const REVEAL_THRESHOLD = 0.2;           // 요소가 20% 보이면 나타나는 애니메이션 시작 (Intersection Observer)
 const THEME_STORAGE_KEY = 'theme';      // localStorage에 저장할 때 쓰는 이름
+const TYPING_SPEED_MS = 90;             // Hero 문구가 한 글자씩 나타나는 간격 (ms)
 
 // =========================================================
 // DOM 요소 선택 (querySelector / querySelectorAll)
@@ -140,6 +141,38 @@ const observeReveal = (elements) => {
   });
 };
 observeReveal(document.querySelectorAll('.section__title, .about__photo, .about__text, .skill-card, .form'));
+
+// =========================================================
+// 타이핑 효과 (보너스): 글자 수 상태(visibleCount) → 화면에 그만큼만 표시
+// HTML에는 문구 전체가 들어 있으므로 JS가 꺼져 있어도 읽힌다
+// =========================================================
+const typingTarget = document.querySelector('#hero-typing');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (typingTarget && !prefersReducedMotion) {
+  const fullText = typingTarget.textContent.trim();
+  const typingState = { visibleCount: 0 };
+
+  typingTarget.setAttribute('aria-label', fullText);       // 스크린 리더는 타이핑 중에도 전체 문구를 읽는다
+  typingTarget.classList.add('typing');                    // 깜박이는 커서 표시
+
+  const renderTyping = () => {
+    typingTarget.textContent = fullText.slice(0, typingState.visibleCount);
+  };
+
+  const typeNext = () => {
+    typingState.visibleCount += 1;                         // 이벤트(타이머) → 상태 변경
+    renderTyping();                                        // 상태 → 화면 갱신
+    if (typingState.visibleCount < fullText.length) {
+      setTimeout(typeNext, TYPING_SPEED_MS);
+    } else {
+      typingTarget.classList.remove('typing');             // 다 쓰면 커서 제거
+    }
+  };
+
+  renderTyping();
+  setTimeout(typeNext, TYPING_SPEED_MS);
+}
 
 // =========================================================
 // 폼 유효성 검사: 입력 → 유효성 상태(errors) → 에러 메시지 표시/숨김
